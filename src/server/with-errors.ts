@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AiOutputError } from "@/modules/openai-client/ai-output-error";
+import { AiOutputError } from "@/modules/claude-client/ai-output-error";
 
 const MESSAGES = {
   AI_INVALID_OUTPUT: "La réponse du tuteur était pas lisible.",

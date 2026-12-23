@@ -14,7 +14,7 @@ import { DEFAULT_DIALECT } from "@/modules/dialect/louisiana-rules";
 import type { WritingPrompt } from "@/modules/prompt-generator/prompt-generator";
 import { parseJson } from "@/lib/json";
 import { dialectCheckQuestion } from "./post-process";
-import { WritingEvaluator, type OpenAiClientLike } from "./writing-evaluator";
+import { WritingEvaluator, type AiClientLike } from "./writing-evaluator";
 import okMixedKinds from "./__fixtures__/ok-mixed-kinds.json";
 
 const dlfIndex = loadDlfLexicon(
@@ -90,7 +90,7 @@ async function evaluate(
     focusCategories?: readonly MistakeCategory[];
   },
 ) {
-  const client: OpenAiClientLike = {
+  const client: AiClientLike = {
     chatCompletionJSON: vi.fn().mockResolvedValue(raw),
   };
   const dlf: DlfIndex = ctx.lookupDlf

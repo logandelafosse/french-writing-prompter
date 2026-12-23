@@ -14,7 +14,7 @@ import { postProcessEvaluation } from "./post-process";
 
 export type { Evaluation } from "@/contracts/evaluation";
 
-export interface OpenAiClientLike {
+export interface AiClientLike {
   chatCompletionJSON<S extends z.ZodType>(
     schema: S,
     params: {
@@ -39,7 +39,7 @@ export type EvaluateResult = {
 };
 
 export class WritingEvaluator {
-  constructor(private openai: OpenAiClientLike) {}
+  constructor(private ai: AiClientLike) {}
 
   async evaluate(
     writing: string,
@@ -57,7 +57,7 @@ export class WritingEvaluator {
       dialectNotes,
     });
 
-    const raw = await this.openai.chatCompletionJSON(
+    const raw = await this.ai.chatCompletionJSON(
       EvaluatorOutputSchema,
       {
         model: AI_MODEL,

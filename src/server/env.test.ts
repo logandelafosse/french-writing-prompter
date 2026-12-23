@@ -28,10 +28,10 @@ describe("getDbClientEnv", () => {
     vi.unstubAllEnvs();
   });
 
-  it("allows missing OPENAI_API_KEY for local SQLite bootstrap", () => {
+  it("allows missing ANTHROPIC_API_KEY for local SQLite bootstrap", () => {
     clearEnvCache();
-    vi.stubEnv("OPENAI_API_KEY", undefined);
-    vi.stubEnv("AI_CLIENT", "openai");
+    vi.stubEnv("ANTHROPIC_API_KEY", undefined);
+    vi.stubEnv("AI_CLIENT", "claude");
     vi.stubEnv("LIBSQL_AUTH_TOKEN", "turso-secret-do-not-log");
     vi.stubEnv("APP_TIME_ZONE", "America/Chicago");
 
@@ -158,18 +158,18 @@ describe("getEnv", () => {
     expect(env.APP_TIME_ZONE).toBeUndefined();
   });
 
-  it("throws EnvError mentioning OPENAI_API_KEY when the key is missing and AI_CLIENT is openai", () => {
+  it("throws EnvError mentioning ANTHROPIC_API_KEY when the key is missing and AI_CLIENT is claude", () => {
     clearEnvCache();
-    vi.stubEnv("OPENAI_API_KEY", "");
-    vi.stubEnv("AI_CLIENT", "openai");
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    vi.stubEnv("AI_CLIENT", "claude");
 
     expect(() => getEnv()).toThrow(EnvError);
-    expect(() => getEnv()).toThrow(/OPENAI_API_KEY/);
+    expect(() => getEnv()).toThrow(/ANTHROPIC_API_KEY/);
   });
 
-  it("succeeds without OPENAI_API_KEY when AI_CLIENT is fake", () => {
+  it("succeeds without ANTHROPIC_API_KEY when AI_CLIENT is fake", () => {
     clearEnvCache();
-    vi.stubEnv("OPENAI_API_KEY", "");
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
     vi.stubEnv("AI_CLIENT", "fake");
 
     const env = getEnv();

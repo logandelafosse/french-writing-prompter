@@ -52,7 +52,7 @@ async function postEvaluate(
 describe("evaluate session lifecycle", () => {
   beforeEach(async () => {
     vi.stubEnv("AI_CLIENT", "fake");
-    vi.stubEnv("OPENAI_API_KEY", "");
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
     clearEnvCache();
     vi.setSystemTime(new Date("2026-11-16T18:00:00.000Z"));
     await db.delete(corrections).execute();

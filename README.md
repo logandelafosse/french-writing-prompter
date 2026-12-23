@@ -5,7 +5,7 @@ A Louisiana French writing tutor. Each day you get up to three consignes, write 
 ## Prerequisites
 
 - Node.js 20
-- `OPENAI_API_KEY` (required unless you run the fake client)
+- `ANTHROPIC_API_KEY` (required unless you run the fake client)
 - Optional: `APP_TIME_ZONE`, `DLF_LEXICON_PATH`
 
 ## Commands

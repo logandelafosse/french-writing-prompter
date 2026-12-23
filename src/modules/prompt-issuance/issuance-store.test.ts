@@ -17,7 +17,7 @@ import {
   saveSession,
 } from "@/modules/history-store/history-store";
 import { DEFAULT_DIALECT } from "@/modules/dialect/louisiana-rules";
-import type { OpenAiClientLike } from "@/modules/prompt-generator/prompt-generator";
+import type { AiClientLike } from "@/modules/prompt-generator/prompt-generator";
 import { getQuotaState } from "@/modules/quota-manager/quota-store";
 import * as practiceStore from "@/modules/weakness-service/practice-store";
 import { getAiClient } from "@/server/ai-client";
@@ -28,7 +28,7 @@ const constraints = JSON.stringify({
   dialect: DEFAULT_DIALECT,
 });
 
-function clientThatMustNotRun(): OpenAiClientLike {
+function clientThatMustNotRun(): AiClientLike {
   return {
     chatCompletionJSON: () => {
       throw new Error("generator should not run");
@@ -36,10 +36,10 @@ function clientThatMustNotRun(): OpenAiClientLike {
   };
 }
 
-class RecordingClient implements OpenAiClientLike {
+class RecordingClient implements AiClientLike {
   systemPrompt = "";
 
-  constructor(private readonly inner: OpenAiClientLike) {}
+  constructor(private readonly inner: AiClientLike) {}
 
   chatCompletionJSON<S extends z.ZodType>(
     schema: S,

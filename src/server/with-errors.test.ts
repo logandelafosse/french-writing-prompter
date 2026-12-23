@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { ErrorEnvelope } from "@/contracts/errors";
-import { AiOutputError } from "@/modules/openai-client/ai-output-error";
+import { AiOutputError } from "@/modules/claude-client/ai-output-error";
 import { readResponseJson } from "@/test/read-response-json";
 import { withErrors } from "./with-errors";
 

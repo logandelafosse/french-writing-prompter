@@ -7,8 +7,8 @@ import { DEFAULT_DIALECT } from "@/modules/dialect/louisiana-rules";
 import { readResponseJson } from "@/test/read-response-json";
 import { ApiErrorBody } from "@/test/api-response-schemas";
 
-vi.mock("@/modules/openai-client/openai-client", () => ({
-  OpenAiClient: class {
+vi.mock("@/modules/claude-client/claude-client", () => ({
+  ClaudeClient: class {
     chatCompletionJSON = vi.fn();
   },
 }));

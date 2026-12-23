@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { PromptGenerator, type OpenAiClientLike } from "./prompt-generator";
+import { PromptGenerator, type AiClientLike } from "./prompt-generator";
 import type { LearnerDialectContext } from "@/modules/dialect/learner-dialect-context";
 import { DEFAULT_DIALECT } from "@/modules/dialect/louisiana-rules";
 import { renderForGenerator } from "@/modules/dialect/render";
@@ -10,7 +10,7 @@ import {
 } from "@/contracts/prompt-meta";
 import { WORD_TARGET_BY_LEVEL } from "@/config/limits";
 import { parseJson } from "@/lib/json";
-import { AiOutputError } from "@/modules/openai-client/ai-output-error";
+import { AiOutputError } from "@/modules/claude-client/ai-output-error";
 
 const validModelOutput: GeneratorOut = {
   text: `${"C'est samedi matin chez ta grand-mère à Lafayette. ".repeat(6)}Raconte en style familier ce qui s'est passé quand toute la famille est arrivée.`,
@@ -22,7 +22,7 @@ const validModelOutput: GeneratorOut = {
   topic_tags: ["famille", "domicile"],
 };
 
-function createMockClient(output: GeneratorOut | string): OpenAiClientLike {
+function createMockClient(output: GeneratorOut | string): AiClientLike {
   return {
     chatCompletionJSON: vi.fn().mockImplementation(() => {
       if (typeof output === "string") {
@@ -83,7 +83,7 @@ describe("PromptGenerator", () => {
   });
 
   it("generator prompt never requires subjunctive, passé simple or futur simple", async () => {
-    const mockClient: OpenAiClientLike = {
+    const mockClient: AiClientLike = {
       chatCompletionJSON: vi.fn().mockResolvedValue(validModelOutput),
     };
     const generator = new PromptGenerator(mockClient);
@@ -103,7 +103,7 @@ describe("PromptGenerator", () => {
   });
 
   it("generator prompt includes Focus elicit hints and avoids recent topics", async () => {
-    const mockClient: OpenAiClientLike = {
+    const mockClient: AiClientLike = {
       chatCompletionJSON: vi.fn().mockResolvedValue(validModelOutput),
     };
     const generator = new PromptGenerator(mockClient);

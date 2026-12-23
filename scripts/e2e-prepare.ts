@@ -7,7 +7,7 @@ const DATABASE_URL = process.env.DATABASE_URL ?? "file:./.e2e/e2e.db";
 
 process.env.DATABASE_URL = DATABASE_URL;
 process.env.AI_CLIENT = "fake";
-process.env.OPENAI_API_KEY = "";
+process.env.ANTHROPIC_API_KEY = "";
 
 const resolved = assertE2eDatabaseUrl(DATABASE_URL);
 fs.mkdirSync(path.dirname(resolved), { recursive: true });

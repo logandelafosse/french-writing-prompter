@@ -1,10 +1,10 @@
-/* eslint-disable @typescript-eslint/no-unused-vars -- fake client ignores OpenAI params; enable at EOF */
+/* eslint-disable @typescript-eslint/no-unused-vars -- fake client ignores AI request params; enable at EOF */
 import fs from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
 import { parseJson } from "@/lib/json";
-import { AiOutputError } from "@/modules/openai-client/ai-output-error";
-import type { ChatCompletionParams } from "@/modules/openai-client/openai-client";
+import { AiOutputError } from "@/modules/claude-client/ai-output-error";
+import type { ChatCompletionParams } from "@/modules/claude-client/claude-client";
 import { eq, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { dialectNotes, sessions } from "@/db/schema";
@@ -131,4 +131,4 @@ export class FakeAiClient {
     );
   }
 }
-/* eslint-enable @typescript-eslint/no-unused-vars -- fake client ignores OpenAI params */
+/* eslint-enable @typescript-eslint/no-unused-vars -- fake client ignores AI request params */

@@ -16,7 +16,7 @@ import { loadLearnerDialectContext } from "@/modules/dialect/learner-dialect-con
 import { elicitFocus } from "@/modules/dialect/taxonomy";
 import {
   PromptGenerator,
-  type OpenAiClientLike,
+  type AiClientLike,
 } from "@/modules/prompt-generator/prompt-generator";
 import { currentFocus } from "@/modules/weakness-service/board";
 import { consumePendingPin } from "@/modules/weakness-service/practice-store";
@@ -34,7 +34,7 @@ export type IssueDailyPromptInput = {
 };
 
 export type IssueDailyPromptDeps = {
-  client: OpenAiClientLike;
+  client: AiClientLike;
   now: () => Date;
 };
 

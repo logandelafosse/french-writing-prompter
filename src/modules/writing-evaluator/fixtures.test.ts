@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { AiOutputError } from "@/modules/openai-client/ai-output-error";
+import { AiOutputError } from "@/modules/claude-client/ai-output-error";
 import { parseJson } from "@/lib/json";
 import {
   EvaluatorOutputSchema,
@@ -10,7 +10,7 @@ import {
 import { DEFAULT_DIALECT } from "@/modules/dialect/louisiana-rules";
 import { emptyDlfIndex } from "@/modules/dlf/lookup";
 import type { WritingPrompt } from "@/modules/prompt-generator/prompt-generator";
-import { WritingEvaluator, type OpenAiClientLike } from "./writing-evaluator";
+import { WritingEvaluator, type AiClientLike } from "./writing-evaluator";
 
 const DIR = path.join(import.meta.dirname, "__fixtures__");
 const writing =
@@ -43,7 +43,7 @@ const prompt: WritingPrompt = {
 };
 
 async function correctionsFrom(raw: EvaluatorOutputDraft, text: string) {
-  const client: OpenAiClientLike = {
+  const client: AiClientLike = {
     chatCompletionJSON: vi.fn().mockResolvedValue(raw),
   };
   let n = 0;

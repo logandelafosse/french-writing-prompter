@@ -1,5 +1,5 @@
 import { getEnv } from "@/server/env";
-import { OpenAiClient } from "@/modules/openai-client/openai-client";
+import { ClaudeClient } from "@/modules/claude-client/claude-client";
 import { FakeAiClient } from "./fake-ai-client";
 
 export type E2eScenario =
@@ -33,11 +33,11 @@ export function scenarioFromRequest(request: Request): E2eScenario {
   return parseE2eScenario(request.headers.get(SCENARIO_HEADER));
 }
 
-export type AiClient = OpenAiClient | FakeAiClient;
+export type AiClient = ClaudeClient | FakeAiClient;
 
 export function getAiClient(scenario: E2eScenario = "happy"): AiClient {
   if (getEnv().AI_CLIENT === "fake") {
     return new FakeAiClient(scenario);
   }
-  return new OpenAiClient();
+  return new ClaudeClient();
 }

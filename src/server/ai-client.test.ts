@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { Evaluation } from "@/contracts/evaluation";
 import { clearEnvCache } from "@/server/env";
-import { AiOutputError } from "@/modules/openai-client/ai-output-error";
+import { AiOutputError } from "@/modules/claude-client/ai-output-error";
 import {
   getAiClient,
   parseE2eScenario,
@@ -26,8 +26,8 @@ describe("getAiClient", () => {
   });
 
   it("ignores the scenario header unless AI_CLIENT=fake", () => {
-    vi.stubEnv("AI_CLIENT", "openai");
-    vi.stubEnv("OPENAI_API_KEY", "sk-test");
+    vi.stubEnv("AI_CLIENT", "claude");
+    vi.stubEnv("ANTHROPIC_API_KEY", "sk-test");
     clearEnvCache();
 
     const request = new Request("http://localhost/api/sessions/1/evaluate", {

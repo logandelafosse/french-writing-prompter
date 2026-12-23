@@ -6,15 +6,15 @@ import { corrections, sessions } from "@/db/schema";
 import { parseJson } from "@/lib/json";
 import { saveSession, getSession } from "@/modules/history-store/history-store";
 import { setLevel } from "@/modules/cefr-tracker/level-store";
-import { AiOutputError } from "@/modules/openai-client/ai-output-error";
+import { AiOutputError } from "@/modules/claude-client/ai-output-error";
 import { DEFAULT_DIALECT } from "@/modules/dialect/louisiana-rules";
 import { readResponseJson } from "@/test/read-response-json";
 import { ErrorEnvelope } from "@/contracts/errors";
 
 const evaluateMock = vi.fn();
 
-vi.mock("@/modules/openai-client/openai-client", () => ({
-  OpenAiClient: class {
+vi.mock("@/modules/claude-client/claude-client", () => ({
+  ClaudeClient: class {
     chatCompletionJSON = evaluateMock;
   },
 }));
@@ -26,8 +26,8 @@ async function clearSessions() {
 
 describe("POST /api/sessions/:id/evaluate invalid model output", () => {
   beforeEach(async () => {
-    vi.stubEnv("AI_CLIENT", "openai");
-    vi.stubEnv("OPENAI_API_KEY", "sk-test");
+    vi.stubEnv("AI_CLIENT", "claude");
+    vi.stubEnv("ANTHROPIC_API_KEY", "sk-test");
     clearEnvCache();
     await clearSessions();
     evaluateMock.mockReset();

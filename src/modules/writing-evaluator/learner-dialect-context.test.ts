@@ -7,9 +7,9 @@ import { DEFAULT_DIALECT } from "@/modules/dialect/louisiana-rules";
 import { emptyDlfIndex } from "@/modules/dlf/lookup";
 import {
   PromptGenerator,
-  type OpenAiClientLike as GeneratorClient,
+  type AiClientLike as GeneratorClient,
 } from "@/modules/prompt-generator/prompt-generator";
-import { WritingEvaluator, type OpenAiClientLike } from "./writing-evaluator";
+import { WritingEvaluator, type AiClientLike } from "./writing-evaluator";
 
 const confirmed: LearnerDialectNote = {
   scope: "word",
@@ -63,7 +63,7 @@ const modelPrompt: GeneratorModelOutput = {
   topic_tags: ["famille"],
 };
 
-function client(): OpenAiClientLike {
+function client(): AiClientLike {
   return {
     chatCompletionJSON: vi.fn().mockResolvedValue(modelMistake()),
   };

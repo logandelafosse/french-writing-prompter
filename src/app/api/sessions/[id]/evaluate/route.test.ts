@@ -53,7 +53,7 @@ describe("evaluate", () => {
 describe("evaluate route", () => {
   beforeEach(async () => {
     vi.stubEnv("AI_CLIENT", "fake");
-    vi.stubEnv("OPENAI_API_KEY", "");
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
     clearEnvCache();
     await db.delete(corrections).execute();
     await db.delete(sessions).execute();
@@ -157,7 +157,7 @@ function correctionMark(item: {
 describe("POST /api/sessions/:id/evaluate", () => {
   beforeEach(async () => {
     vi.stubEnv("AI_CLIENT", "fake");
-    vi.stubEnv("OPENAI_API_KEY", "");
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
     clearEnvCache();
     await db.delete(corrections).execute();
     await db.delete(sessions).execute();

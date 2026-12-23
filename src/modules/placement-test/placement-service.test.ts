@@ -15,7 +15,7 @@ import {
   getStreakCount,
   recordEvaluation,
 } from "@/modules/cefr-tracker/level-store";
-import type { OpenAiClientLike } from "@/modules/prompt-generator/prompt-generator";
+import type { AiClientLike } from "@/modules/prompt-generator/prompt-generator";
 
 const WRITING = "Maintenant je vas. Les enfant jouent au parc.";
 
@@ -26,13 +26,13 @@ async function resetDb() {
   await db.delete(levelChanges).execute();
 }
 
-function service(client: OpenAiClientLike = getAiClient("happy")) {
+function service(client: AiClientLike = getAiClient("happy")) {
   return new PlacementService({
     client,
   });
 }
 
-class ScriptedClient implements OpenAiClientLike {
+class ScriptedClient implements AiClientLike {
   evaluationCalls = 0;
   failGenerator = false;
   failEvaluation = false;

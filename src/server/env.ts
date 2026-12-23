@@ -20,9 +20,9 @@ const DbClientEnvSchema = z.object({
 
 const EnvSchema = z
   .object({
-    OPENAI_API_KEY: z.string().optional(),
+    ANTHROPIC_API_KEY: z.string().optional(),
     DATABASE_URL: z.string().default("file:./data.db"),
-    AI_CLIENT: z.enum(["openai", "fake"]).default("openai"),
+    AI_CLIENT: z.enum(["claude", "fake"]).default("claude"),
     VITEST: z.string().optional(),
     APP_TIME_ZONE: z.string().optional(),
     DLF_LEXICON_PATH: z.string().optional(),
@@ -31,13 +31,14 @@ const EnvSchema = z
   })
   .superRefine((data, ctx) => {
     if (
-      data.AI_CLIENT === "openai" &&
-      (data.OPENAI_API_KEY === undefined || data.OPENAI_API_KEY.length === 0)
+      data.AI_CLIENT === "claude" &&
+      (data.ANTHROPIC_API_KEY === undefined ||
+        data.ANTHROPIC_API_KEY.length === 0)
     ) {
       ctx.addIssue({
         code: "custom",
-        message: "OPENAI_API_KEY is required when AI_CLIENT is openai",
-        path: ["OPENAI_API_KEY"],
+        message: "ANTHROPIC_API_KEY is required when AI_CLIENT is claude",
+        path: ["ANTHROPIC_API_KEY"],
       });
     }
 
@@ -87,7 +88,7 @@ export class EnvError extends Error {
 let cached: AppEnv | undefined;
 let cachedDbClient: DbClientEnv | undefined;
 
-/** DB/migrate bootstrap — no OpenAI key required. */
+/** DB/migrate bootstrap — no Anthropic key required. */
 export function getDbClientEnv(): DbClientEnv {
   if (cachedDbClient) return cachedDbClient;
 
@@ -112,7 +113,7 @@ export function getEnv(): AppEnv {
   if (cached) return cached;
 
   const parsed = EnvSchema.safeParse({
-    OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+    ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
     DATABASE_URL: process.env.DATABASE_URL,
     AI_CLIENT: process.env.AI_CLIENT,
     VITEST: process.env.VITEST,

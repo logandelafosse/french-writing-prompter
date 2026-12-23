@@ -21,7 +21,7 @@ export interface WritingPrompt {
   constraints: z.infer<typeof PromptConstraints>;
 }
 
-export interface OpenAiClientLike {
+export interface AiClientLike {
   chatCompletionJSON<S extends z.ZodType>(
     schema: S,
     params: {
@@ -33,7 +33,7 @@ export interface OpenAiClientLike {
 }
 
 export class PromptGenerator {
-  constructor(private openai: OpenAiClientLike) {}
+  constructor(private ai: AiClientLike) {}
 
   async generate(
     level: CefrLevel,
@@ -77,7 +77,7 @@ ${dialectRules}
 Description du niveau ${level}\u202F:
 ${LEVEL_DESCRIPTIONS[level]}`;
 
-    const modelOutput = await this.openai.chatCompletionJSON(
+    const modelOutput = await this.ai.chatCompletionJSON(
       GeneratorModelOutput,
       {
         model: AI_MODEL,

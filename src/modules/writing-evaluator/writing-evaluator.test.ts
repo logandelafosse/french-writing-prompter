@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { WritingEvaluator, type OpenAiClientLike } from "./writing-evaluator";
+import { WritingEvaluator, type AiClientLike } from "./writing-evaluator";
 import path from "node:path";
 import { catalog } from "@/modules/resources/catalog";
 import { buildEvaluatorPrompt } from "./build-evaluator-prompt";
@@ -51,7 +51,7 @@ function outputFixture() {
 
 describe("WritingEvaluator", () => {
   it("returns a structured evaluator output", async () => {
-    const mockClient: OpenAiClientLike = {
+    const mockClient: AiClientLike = {
       chatCompletionJSON: vi.fn().mockResolvedValue(outputFixture()),
     };
     const evaluator = new WritingEvaluator(mockClient);
@@ -68,7 +68,7 @@ describe("WritingEvaluator", () => {
   });
 
   it("embeds renderForEvaluator() output in the system prompt", async () => {
-    const mockClient: OpenAiClientLike = {
+    const mockClient: AiClientLike = {
       chatCompletionJSON: vi.fn().mockResolvedValue(outputFixture()),
     };
     const evaluator = new WritingEvaluator(mockClient);
@@ -85,7 +85,7 @@ describe("WritingEvaluator", () => {
   });
 
   it("includes the student writing and prompt in the user message", async () => {
-    const mockClient: OpenAiClientLike = {
+    const mockClient: AiClientLike = {
       chatCompletionJSON: vi.fn().mockResolvedValue(outputFixture()),
     };
     const evaluator = new WritingEvaluator(mockClient);
@@ -141,7 +141,7 @@ describe("WritingEvaluator", () => {
     const index = loadDlfLexicon(
       path.join(process.cwd(), "src/test/fixtures/dlf/lexicon.json"),
     );
-    const mockClient: OpenAiClientLike = {
+    const mockClient: AiClientLike = {
       chatCompletionJSON: vi.fn().mockResolvedValue(outputFixture()),
     };
     const evaluator = new WritingEvaluator(mockClient);

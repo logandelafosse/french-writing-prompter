@@ -15,7 +15,7 @@ export default function globalSetup(): void {
       ...process.env,
       DATABASE_URL,
       AI_CLIENT: "fake",
-      OPENAI_API_KEY: "",
+      ANTHROPIC_API_KEY: "",
     },
   });
 }

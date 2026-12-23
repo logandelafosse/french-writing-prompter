@@ -52,7 +52,7 @@ Default canonical labels — no overrides. See `docs/agents/triage-labels.md`.
 ### Tests
 
 - Never touch `data.db`. Unit/integration tests use `createTestDb()`; e2e uses its own DB file.
-- Inject fakes through constructors/factories (`OpenAiClientLike`, `getAiClient()`); don't `vi.mock` our own modules.
+- Inject fakes through constructors/factories (`AiClientLike`, `getAiClient()`); don't `vi.mock` our own modules.
 - Query by role/label (Testing Library, Playwright). No snapshot tests. No `.only`/`.skip` in commits.
 - AI fixtures live in `src/test/fixtures/ai/` and are validated by the same schemas as production.
 
@@ -61,8 +61,8 @@ Default canonical labels — no overrides. See `docs/agents/triage-labels.md`.
 Prefer **deep modules**: a small **Interface** (what callers must know) hiding a large **Implementation**, at a clear **Seam**. **Depth** = leverage per unit of Interface. **Locality** = change and tests concentrate behind that Seam. An **Adapter** fills a Seam; one Adapter is a hypothetical Seam — don’t invent ports until a second Adapter exists. Deletion test: if deleting the module only moves complexity into callers, it was earning its keep.
 
 - Domain words and term→module map: **`CONTEXT.md`**. Deepening tickets: `docs/plan/deepenings.md` (D01–D05).
-- Components → `@/contracts`, `@/copy`, `@/lib/http`, `@/components/ui` only. Never `@/db`, `@/server`, stores, or `openai`.
-- `src/modules` is framework-free (no `next`, `react`). Persistence Adapters under `src/modules/**` may use `@/db`; only `src/modules/openai-client` imports `openai`. Route handlers must not import `@/db`.
+- Components → `@/contracts`, `@/copy`, `@/lib/http`, `@/components/ui` only. Never `@/db`, `@/server`, stores, or `@anthropic-ai/sdk`.
+- `src/modules` is framework-free (no `next`, `react`). Persistence Adapters under `src/modules/**` may use `@/db`; only `src/modules/claude-client` imports `@anthropic-ai/sdk`. Route handlers must not import `@/db`.
 - Route handlers stay thin: parse → call module → persist via repository → respond.
 
 ## Delivery

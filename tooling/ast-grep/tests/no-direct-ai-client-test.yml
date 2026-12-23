@@ -2,6 +2,6 @@ id: no-direct-ai-client
 valid:
   - "const client = getAiClient(scenarioFromRequest(request));"
 invalid:
-  - "const openai = new OpenAiClient();"
-  - 'const sdk = new OpenAI({ apiKey: "sk-test" });'
+  - "const claude = new ClaudeClient();"
+  - 'const sdk = new Anthropic({ apiKey: "sk-ant-test" });'
   - 'const fake = new FakeAiClient("happy");'

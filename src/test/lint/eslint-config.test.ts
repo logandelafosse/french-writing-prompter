@@ -62,10 +62,10 @@ describe("eslint.config.mjs guardrails", { timeout: 60_000 }, () => {
     );
   });
 
-  it("blocks openai import outside openai-client", async () => {
+  it("blocks the Anthropic SDK import outside claude-client", async () => {
     const messages = await lintFixtureAs(
-      "src/test/lint-fixtures/modules/openai-outside-client.ts",
-      "src/modules/lint-probe/openai-outside-client.ts",
+      "src/test/lint-fixtures/modules/anthropic-outside-client.ts",
+      "src/modules/lint-probe/anthropic-outside-client.ts",
     );
     expect(ruleIds(messages)).toContain(
       "@typescript-eslint/no-restricted-imports",

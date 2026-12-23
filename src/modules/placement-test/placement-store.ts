@@ -23,7 +23,7 @@ import {
 } from "@/modules/history-store/history-store";
 import {
   PromptGenerator,
-  type OpenAiClientLike,
+  type AiClientLike,
   type WritingPrompt,
 } from "@/modules/prompt-generator/prompt-generator";
 import { quotaTimeZone } from "@/modules/quota-manager/quota-store";
@@ -122,7 +122,7 @@ export class PlacementService {
 
   // prettier-ignore
   constructor(deps: {
-    client: OpenAiClientLike; now?: () => Date; createId?: () => string;
+    client: AiClientLike; now?: () => Date; createId?: () => string;
   }) {
     this.generator = new PromptGenerator(deps.client);
     this.evaluator = new WritingEvaluator(deps.client);

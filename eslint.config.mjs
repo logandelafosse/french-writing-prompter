@@ -81,8 +81,8 @@ export default defineConfig([
                 "drizzle-orm",
                 "drizzle-orm/*",
                 "@libsql/*",
-                "openai",
-                "openai/*",
+                "@anthropic-ai/sdk",
+                "@anthropic-ai/sdk/*",
               ],
               message:
                 "Client code reaches the server only through fetchJson() from @/lib/http and schemas from @/contracts.",
@@ -100,16 +100,16 @@ export default defineConfig([
   },
   {
     files: ["src/modules/**"],
-    ignores: ["src/modules/openai-client/**"],
+    ignores: ["src/modules/claude-client/**"],
     rules: {
       "@typescript-eslint/no-restricted-imports": [
         "error",
         {
           patterns: [
             {
-              group: ["openai", "openai/*"],
+              group: ["@anthropic-ai/sdk", "@anthropic-ai/sdk/*"],
               message:
-                "Only src/modules/openai-client talks to the OpenAI SDK.",
+                "Only src/modules/claude-client talks to the Anthropic SDK.",
             },
           ],
         },
@@ -119,7 +119,7 @@ export default defineConfig([
   {
     files: ["src/modules/**"],
     ignores: [
-      "src/modules/openai-client/**",
+      "src/modules/claude-client/**",
       "src/modules/**/*-store.ts",
       "src/modules/**/db-store.ts",
       "src/modules/**/*.test.ts",
@@ -145,9 +145,9 @@ export default defineConfig([
               message: "Domain modules are framework-free (orthogonality).",
             },
             {
-              group: ["openai", "openai/*"],
+              group: ["@anthropic-ai/sdk", "@anthropic-ai/sdk/*"],
               message:
-                "Only src/modules/openai-client talks to the OpenAI SDK.",
+                "Only src/modules/claude-client talks to the Anthropic SDK.",
             },
           ],
         },
@@ -173,16 +173,16 @@ export default defineConfig([
   },
   {
     files: ["src/**"],
-    ignores: ["src/modules/openai-client/**"],
+    ignores: ["src/modules/claude-client/**"],
     rules: {
       "no-restricted-imports": [
         "error",
         {
           paths: [
             {
-              name: "openai",
+              name: "@anthropic-ai/sdk",
               message:
-                "Only src/modules/openai-client talks to the OpenAI SDK.",
+                "Only src/modules/claude-client talks to the Anthropic SDK.",
             },
           ],
         },
